@@ -1,0 +1,11 @@
+@import 'tailwindcss';
+
+@theme {
+  --default-font-family: 'Lucida Grande', var(--font-sans);
+}
+
+html,
+body,
+#root {
+  height: 100dvh;
+}
