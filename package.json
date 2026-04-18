@@ -9,7 +9,17 @@
     "build": "tsc -b && vite build",
     "lint": "eslint .",
     "lint:fix": "eslint --fix .",
-    "preview": "vite preview"
+    "preview": "vite preview",
+    "format": "prettier --write \"**/*.+(ts|tsx|json|yml|yaml|css|md|vue)\""
+  },
+  "husky": {
+    "hooks": {
+      "pre-commit": "pnpm lint && pnpm format"
+    }
+  },
+  "lint-staged": {
+    "*.+(ts|tsx)": "eslint --fix",
+    "*.+(json|css|md)": "prettier --write"
   },
   "dependencies": {
     "@tailwindcss/vite": "^4.2.2",
@@ -29,6 +39,8 @@
     "eslint-plugin-react-hooks": "^7.0.1",
     "eslint-plugin-react-refresh": "^0.5.2",
     "globals": "^17.4.0",
+    "husky": "^9.1.7",
+    "lint-staged": "^16.4.0",
     "prettier": "^3.8.1",
     "typescript": "~5.9.3",
     "typescript-eslint": "^8.57.0",
